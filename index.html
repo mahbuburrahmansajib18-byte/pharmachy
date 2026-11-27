@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greenleaf Pharmacy · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f6f4; --surface:#ffffff; --ink:#14201e; --muted:#5b6b67; --line:#dbe4e0;
+  --pine:#0f3d3e; --pine-ink:#e6f3ee; --mint:#d6eee3; --amber:#b86e00; --amber-bg:#fdf0d5;
+  --red:#b3261e; --red-bg:#fbe3e0; --blue:#1d5fa8; --blue-bg:#dfeaf7;
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bg:#0c1514; --surface:#121f1d; --ink:#e8f1ee; --muted:#9bb0aa; --line:#223532;
+    --pine:#0a2a2b; --pine-ink:#e6f3ee; --mint:#1c3b34; --amber:#f0b45a; --amber-bg:#3a2b10;
+    --red:#ff8d84; --red-bg:#3d1b18; --blue:#8fbdf0; --blue-bg:#14293f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#0c1514; --surface:#121f1d; --ink:#e8f1ee; --muted:#9bb0aa; --line:#223532;
+  --pine:#0a2a2b; --pine-ink:#e6f3ee; --mint:#1c3b34; --amber:#f0b45a; --amber-bg:#3a2b10;
+  --red:#ff8d84; --red-bg:#3d1b18; --blue:#8fbdf0; --blue-bg:#14293f;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);min-height:100%}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--pine);color:var(--pine-ink);padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh;align-self:start}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px var(--head)}
+.brand i{width:30px;height:30px;border-radius:8px;background:var(--mint);color:var(--pine);display:grid;place-items:center;font-style:normal;font-weight:700}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{color:inherit;text-decoration:none;padding:9px 12px;border-radius:8px;opacity:.78;display:flex;justify-content:space-between}
+nav a:hover{opacity:1;background:rgba(255,255,255,.07)}
+nav a[aria-current]{opacity:1;background:rgba(255,255,255,.14)}
+nav b{font-weight:500;background:var(--mint);color:var(--pine);border-radius:99px;padding:0 8px;font-size:12px;line-height:20px}
+.pharmacist{margin-top:auto;font-size:13px;opacity:.85;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+main{padding:28px clamp(16px,3vw,40px) 48px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.top h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+.top p{margin:4px 0 0;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+input[type=search]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:200px}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat span{color:var(--muted);font-size:13px}
+.stat strong{display:block;font:700 28px var(--head);margin-top:2px}
+.stat small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+section>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+section h2{font-size:19px}
+.pipeline{display:flex;gap:6px;margin-bottom:14px}
+.pipeline div{flex:1;border-radius:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pipeline strong{display:block;font:700 20px var(--head);color:var(--ink)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:99px}
+.tabs button[aria-pressed=true]{background:var(--mint);color:var(--pine)}
+:root[data-theme=dark] .tabs button[aria-pressed=true]{color:var(--pine-ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:500}
+.s-received{background:var(--blue-bg);color:var(--blue)}
+.s-verified{background:var(--amber-bg);color:var(--amber)}
+.s-filled{background:var(--mint);color:var(--pine)}
+.s-ready{background:var(--pine);color:var(--pine-ink)}
+.flag{color:var(--red);font-size:12px}
+td .btn{padding:4px 10px;font-size:13px}
+.side{display:flex;flex-direction:column;gap:18px}
+ul{list-style:none;margin:0;padding:0}
+li.stock{padding:10px 0;border-bottom:1px solid var(--line)}
+li.stock:last-child{border-bottom:0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.bar{height:6px;border-radius:9px;background:var(--bg);margin:6px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber)}
+.bar i.crit{background:var(--red)}
+.muted{color:var(--muted);font-size:13px}
+.task{display:flex;gap:10px;padding:8px 0;align-items:flex-start}
+.task input{margin-top:5px;accent-color:var(--pine)}
+.task input:checked+span{text-decoration:line-through;color:var(--muted)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px}
+  nav{flex-direction:row;flex-wrap:wrap}.pharmacist{display:none}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><i>+</i> Greenleaf</div>
+    <nav aria-label="Main">
+      <a href="#dashboard" aria-current="page">Dashboard</a>
+      <a href="#queue">Prescriptions <b id="navCount">0</b></a>
+      <a href="#inventory">Inventory</a>
+      <a href="#patients">Patients</a>
+      <a href="#suppliers">Suppliers</a>
+      <a href="#reports">Reports</a>
+    </nav>
+    <div class="pharmacist">Signed in as<br><strong>Dr. Amina Rahman</strong><br>Pharmacist in charge</div>
+  </aside>
+
+  <main id="dashboard">
+    <div class="top">
+      <div>
+        <h1 id="greet">Good morning</h1>
+        <p id="today"></p>
+      </div>
+      <div class="tools">
+        <input type="search" id="search" placeholder="Search patient or medicine" aria-label="Search prescriptions">
+        <button class="btn primary" id="newRx">New prescription</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>Waiting to collect</span><strong id="stReady">0</strong><small>Ready at the counter</small></div>
+      <div class="stat"><span>In progress</span><strong id="stProg">0</strong><small>Received, verified or filled</small></div>
+      <div class="stat"><span>Low stock items</span><strong id="stLow">0</strong><small>Below reorder level</small></div>
+      <div class="stat"><span>Expiring in 60 days</span><strong>6</strong><small>3 batches need review</small></div>
+    </div>
+
+    <div class="grid">
+      <section id="queue">
+        <header>
+          <h2>Prescription queue</h2>
+          <div class="tabs" role="group" aria-label="Filter by status">
+            <button aria-pressed="true" data-f="all">All</button>
+            <button aria-pressed="false" data-f="received">Received</button>
+            <button aria-pressed="false" data-f="verified">Verified</button>
+            <button aria-pressed="false" data-f="filled">Filled</button>
+            <button aria-pressed="false" data-f="ready">Ready</button>
+          </div>
+        </header>
+        <div class="pipeline" id="pipeline"></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Patient</th><th>Medicine</th><th>Status</th><th>Next step</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty" hidden>No prescriptions match. Clear the search or pick another status.</div>
+      </section>
+
+      <div class="side">
+        <section id="inventory">
+          <header><h2>Low stock</h2><span class="muted">Reorder level in brackets</span></header>
+          <ul id="stock"></ul>
+        </section>
+        <section>
+          <header><h2>Today’s checklist</h2></header>
+          <div id="tasks"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const STEPS=['received','verified','filled','ready'];
+const LABEL={received:'Received',verified:'Verified',filled:'Filled',ready:'Ready'};
+const ACTION={received:'Verify',verified:'Mark filled',filled:'Mark ready',ready:'Hand over'};
+let rx=[
+ {id:1,p:'Farhana Akter',m:'Metformin 500 mg × 60',s:'received',flag:''},
+ {id:2,p:'Rafiq Hossain',m:'Amlodipine 5 mg × 30',s:'verified',flag:''},
+ {id:3,p:'Nusrat Jahan',m:'Amoxicillin 500 mg × 21',s:'received',flag:'Allergy check'},
+ {id:4,p:'Tanvir Ahmed',m:'Salbutamol inhaler',s:'filled',flag:''},
+ {id:5,p:'Shirin Sultana',m:'Atorvastatin 20 mg × 30',s:'ready',flag:''},
+ {id:6,p:'Mizanur Rahman',m:'Insulin glargine pen',s:'verified',flag:'Cold chain'},
+ {id:7,p:'Laila Begum',m:'Omeprazole 20 mg × 28',s:'ready',flag:''}
+];
+let stock=[
+ {n:'Paracetamol 500 mg',q:40,r:200,ordered:false},
+ {n:'Insulin glargine pens',q:6,r:20,ordered:false},
+ {n:'Salbutamol inhalers',q:9,r:15,ordered:false},
+ {n:'Oral rehydration salts',q:55,r:120,ordered:false}
+];
+let tasks=[
+ {t:'Log fridge temperature',d:true},{t:'Count controlled drugs',d:false},
+ {t:'Review expiring batches',d:false},{t:'Approve supplier delivery',d:false}
+];
+let filter='all',q='',nextId=8;
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+function render(){
+  const counts=Object.fromEntries(STEPS.map(s=>[s,rx.filter(r=>r.s===s).length]));
+  $('#pipeline').innerHTML=STEPS.map(s=>`<div><strong>${counts[s]}</strong>${LABEL[s]}</div>`).join('');
+  $('#navCount').textContent=rx.length;
+  $('#stReady').textContent=counts.ready;
+  $('#stProg').textContent=rx.length-counts.ready;
+  $('#stLow').textContent=stock.filter(s=>!s.ordered).length;
+  const list=rx.filter(r=>(filter==='all'||r.s===filter)&&(r.p+r.m).toLowerCase().includes(q));
+  $('#rows').innerHTML=list.map(r=>`<tr>
+    <td>${esc(r.p)}${r.flag?`<div class="flag">${esc(r.flag)}</div>`:''}</td>
+    <td>${esc(r.m)}</td>
+    <td><span class="pill s-${r.s}">${LABEL[r.s]}</span></td>
+    <td><button class="btn" data-adv="${r.id}">${ACTION[r.s]}</button></td></tr>`).join('');
+  $('#empty').hidden=list.length>0;
+  $('#stock').innerHTML=stock.map((s,i)=>{
+    const pct=Math.round(s.q/s.r*100);
+    return `<li class="stock"><div class="row"><strong>${s.n}</strong>
+      <button class="btn" data-re="${i}" ${s.ordered?'disabled':''}>${s.ordered?'Ordered':'Reorder'}</button></div>
+      <div class="bar"><i class="${pct<35?'crit':''}" style="width:${pct}%"></i></div>
+      <span class="muted">${s.q} on shelf (${s.r})</span></li>`}).join('');
+  $('#tasks').innerHTML=tasks.map((t,i)=>`<label class="task"><input type="checkbox" data-t="${i}" ${t.d?'checked':''}><span>${t.t}</span></label>`).join('');
+}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-adv]');
+  if(a){
+    const r=rx.find(x=>x.id==a.dataset.adv);
+    if(r.s==='ready'){rx=rx.filter(x=>x!==r);toast(`${r.p}’s order handed over`)}
+    else{r.s=STEPS[STEPS.indexOf(r.s)+1];toast(`${r.p}: ${LABEL[r.s]}`)}
+    render();return;
+  }
+  const re=e.target.closest('[data-re]');
+  if(re){const s=stock[re.dataset.re];s.ordered=true;toast(`Reorder sent for ${s.n}`);render();return}
+  const f=e.target.closest('[data-f]');
+  if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));render()}
+});
+document.addEventListener('change',e=>{const t=e.target.dataset.t;if(t!==undefined){tasks[t].d=e.target.checked;render()}});
+$('#search').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('#newRx').addEventListener('click',()=>{
+  const p=prompt('Patient name');if(!p)return;
+  const m=prompt('Medicine and quantity');if(!m)return;
+  rx.unshift({id:nextId++,p:p.trim(),m:m.trim(),s:'received',flag:''});
+  toast('Prescription added to the queue');render();
+});
+
+const h=new Date().getHours();
+$('#greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Amina';
+$('#today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+render();
+</script>
+</body>
+</html>
